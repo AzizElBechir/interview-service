@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.com/interview-service"
+           xmlns:tns="http://example.com/interview-service"
+           elementFormDefault="qualified">
+
+    <!-- Get All Interviews -->
+    <xs:element name="GetInterviewsRequest">
+        <xs:complexType>
+            <xs:sequence/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetInterviewsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="interviews" type="tns:InterviewList"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Create Interview -->
+    <xs:element name="CreateInterviewRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="candidateId" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreateInterviewResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="interview" type="tns:Interview"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Mark Interview as Done -->
+    <xs:element name="MarkInterviewDoneRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="MarkInterviewDoneResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="interview" type="tns:Interview"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Interview Type -->
+    <xs:complexType name="Interview">
+        <xs:sequence>
+            <xs:element name="id" type="xs:int"/>
+            <xs:element name="candidateId" type="xs:int"/>
+            <xs:element name="status" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Interview List -->
+    <xs:complexType name="InterviewList">
+        <xs:sequence>
+            <xs:element name="interview" type="tns:Interview" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
